@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== CSS-Only Dark Mode (100% reliable, no Tailwind variant dependency) ===== */
+
+/* Light mode variables (default) */
+:root,
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --text-primary: #171717;
+  --bg-secondary: #f9fafb;
+  --text-secondary: #4b5563;
+  --bg-card: #ffffff;
+  --border-color: #e5e7eb;
+  --bg-nav: rgba(255, 255, 255, 0.8);
+  --bg-footer: #111827;
+  --btn-primary: #2563eb;
+  --btn-hover: #1d4ed8;
+  --accent: #06b6d4;
+  --hero-bg: linear-gradient(to bottom right, #eff6ff, #ffffff, #ecfeff);
+  --stats-bg: linear-gradient(to right, #2563eb, #06b6d4);
+  --section-alt-bg: #f9fafb;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --card-hover-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+  --nav-border: rgba(229, 231, 235, 0.5);
+  --text-muted: #9ca3af;
+  --input-bg: #f9fafb;
+  --input-text: #171717;
+  --input-border: #e5e7eb;
+  --star-color: #f59e0b;
+  --badge-blue-bg: #dbeafe;
+  --badge-blue-text: #1d4ed8;
+  --badge-cyan-bg: #cffafe;
+  --badge-cyan-text: #0e7490;
+  --gradient-bc: linear-gradient(to right, #2563eb, #06b6d4);
+  --gradient-cb: linear-gradient(to right, #06b6d4, #2563eb);
+  --cta-bg: linear-gradient(to bottom right, #2563eb, #1d4ed8, #06b6d4);
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --btn-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark mode variables */
+html.dark,
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --text-primary: #f1f5f9;
+  --bg-secondary: #1e293b;
+  --text-secondary: #94a3b8;
+  --bg-card: #1e293b;
+  --border-color: #334155;
+  --bg-nav: rgba(15, 23, 42, 0.8);
+  --bg-footer: #000000;
+  --btn-primary: #3b82f6;
+  --btn-hover: #2563eb;
+  --accent: #22d3ee;
+  --hero-bg: linear-gradient(to bottom right, #0f172a, #0f172a, #172554);
+  --stats-bg: linear-gradient(to right, #2563eb, #06b6d4);
+  --section-alt-bg: #0f172a;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --card-hover-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+  --nav-border: rgba(51, 65, 85, 0.5);
+  --text-muted: #64748b;
+  --input-bg: #1e293b;
+  --input-text: #f1f5f9;
+  --input-border: #334155;
+  --badge-blue-bg: rgba(30, 58, 138, 0.4);
+  --badge-blue-text: #93c5fd;
+  --badge-cyan-bg: rgba(21, 94, 117, 0.4);
+  --badge-cyan-text: #67e8f9;
+  --gradient-bc: linear-gradient(to right, #3b82f6, #22d3ee);
+  --gradient-cb: linear-gradient(to right, #22d3ee, #3b82f6);
+  --hover-bg: rgba(255, 255, 255, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== Base styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ===== CSS Variable Utility Classes ===== */
+.bg\-primary {
+  background-color: var(--bg-primary) !important;
+}
+.bg\-secondary {
+  background-color: var(--bg-secondary) !important;
+}
+.bg\-card {
+  background-color: var(--bg-card) !important;
+}
+.bg\-nav {
+  background-color: var(--bg-nav) !important;
+}
+.text\-primary {
+  color: var(--text-primary) !important;
+}
+.text\-secondary {
+  color: var(--text-secondary) !important;
+}
+.border\-c {
+  border-color: var(--border-color) !important;
+}
+.bg\-section-alt {
+  background-color: var(--section-alt-bg) !important;
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.animate-fade-in-up-delay-1 {
+  animation: fadeInUp 0.6s ease-out 0.1s forwards;
+}
+.animate-fade-in-up-delay-2 {
+  animation: fadeInUp 0.6s ease-out 0.2s forwards;
+}
+.animate-fade-in-up-delay-3 {
+  animation: fadeInUp 0.6s ease-out 0.3s forwards;
+}
+.animate-fade-in-up-delay-4 {
+  animation: fadeInUp 0.6s ease-out 0.4s forwards;
+}
+
+.feature-card {
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
 }
